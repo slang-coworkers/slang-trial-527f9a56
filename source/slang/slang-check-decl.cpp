@@ -10238,7 +10238,7 @@ static bool _doesDeclRefNameInterfaceRequirement(DeclRef<Decl> declRef)
 {
     auto decl = declRef.getDecl();
     if (as<InterfaceDecl>(declRef.getParent().getDecl()))
-        return true;
+        return isInterfaceRequirement(decl);
     return as<GenericTypeConstraintDecl>(decl) && isInterfaceRequirement(decl);
 }
 

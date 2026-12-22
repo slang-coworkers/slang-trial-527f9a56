@@ -65,6 +65,12 @@ bool isGenericConstraintParameterDecl(Decl* decl)
 
 bool isInterfaceRequirement(Decl* decl)
 {
+    // An empty declaration declares no member, so it introduces no requirement
+    // that a conforming type must provide, even though the parser creates one
+    // for an extra `;` inside an interface body.
+    if (as<EmptyDecl>(decl))
+        return false;
+
     // A generic signature constraint belongs to the generic requirement it parameterizes:
     //
     //     interface ITensor<T, int D>
